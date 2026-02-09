@@ -26,9 +26,17 @@ export class PrismaService extends PrismaClient implements OnModuleInit {
     console.log(`konek database`, process.env.DATABASE_URL);
   }
 
-  //   async enableShutdownHooks(app: INestApplication) {
-  //     this.$on('warn', async () => {
-  //       await app.close();
-  //     });
-  //   }
+  async onModuleDestroy() {
+    await this.$disconnect();
+  }
+
+  async enableShutdownHooks(app: INestApplication) {
+    const shutdown = async () => {
+      await app.close();
+    };
+
+    process.on('SIGINT', shutdown);
+    process.on('SIGTERM', shutdown);
+    process.on('beforeExit', shutdown);
+  }
 }

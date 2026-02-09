@@ -12,11 +12,19 @@ datasource db {
   provider = "postgresql"
 }
 
-model NoteShema {
+model User {
   id        Int      @id @default(autoincrement())
-  title     String   @db.VarChar(100)
-  content   String   @db.Text
   createdAt DateTime @default(now())
+  updateAt  DateTime @updatedAt
+  firstName String   @db.VarChar(100)
+  lastName  String   @db.VarChar(100)
+}
 
-  @@map("noteShema")
+model Bookmark {
+  id          Int      @id @default(autoincrement())
+  createdAt   DateTime @default(now())
+  updateAt    DateTime @updatedAt
+  title       String   @db.VarChar(100)
+  description String?  @db.Text
+  link        String   @db.VarChar(2048)
 }
